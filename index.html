@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Clinic Growth OS — Complete Product Documentation</title>
+<meta name="description" content="ระบบบริหารการเติบโตของคลินิกสูตินรีเวชแบบครบวงจร ด้วย AI Agent, Automation และ Data-Driven Marketing">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { font-family: 'Sarabun', sans-serif; }
+  body { background: #FDF0E8; }
+  .glass { background: rgba(255,255,255,0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.65); box-shadow: 0 4px 24px rgba(249,115,22,0.08); }
+  .glass-deep { background: rgba(255,255,255,0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 8px 32px rgba(249,115,22,0.10); }
+  .orange-grad { background: linear-gradient(135deg,#FB923C,#F97316); }
+  .nav-item.active { background: linear-gradient(135deg,#FB923C,#F97316); color:#fff; font-weight:600; box-shadow: 0 4px 12px rgba(249,115,22,.35); }
+  .nav-item:not(.active):hover { background:#FFF7ED; color:#F97316; }
+  .section-page { display:none; animation: fadeUp .35s ease; }
+  .section-page.show { display:block; }
+  @keyframes fadeUp { from {opacity:0; transform:translateY(12px);} to {opacity:1; transform:translateY(0);} }
+  .acc-body { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .acc.open .acc-body { max-height:3000px; }
+  .acc.open .acc-arrow { transform:rotate(180deg); }
+  .acc-arrow { transition:transform .3s; }
+  .flow-arrow { color:#FB923C; font-size:1.4rem; line-height:1; }
+  .chip { background:#FFF7ED; color:#C2410C; border:1px solid #FED7AA; }
+  ::-webkit-scrollbar { width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb { background:#FDBA74; border-radius:99px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  .read-dot { width:8px; height:8px; border-radius:99px; background:#E5E7EB; }
+  .read-dot.done { background:#22C55E; }
+  @media print { #sidebar,#topbarMobile{display:none!important;} .section-page{display:block!important;} main{margin-left:0!important;} }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ===== Mobile Topbar ===== -->
+<div id="topbarMobile" class="lg:hidden sticky top-0 z-40 glass-deep flex items-center justify-between px-4 h-14">
+  <div class="flex items-center gap-2">
+    <div class="orange-grad text-white font-bold rounded-lg px-2.5 py-1 text-sm">AI</div>
+    <span class="font-bold text-gray-800">Clinic Growth OS</span>
+  </div>
+  <button onclick="toggleSidebar()" class="text-2xl text-orange-500">☰</button>
+</div>
+
+<!-- ===== Sidebar ===== -->
+<aside id="sidebar" class="fixed top-0 left-0 h-full w-[270px] glass-deep z-50 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+  <div class="p-5 border-b border-orange-100">
+    <div class="flex items-center gap-3">
+      <div class="orange-grad text-white font-extrabold rounded-xl w-11 h-11 flex items-center justify-center text-lg shadow-lg shadow-orange-200">AI</div>
+      <div>
+        <div class="text-[0.65rem] text-gray-400 leading-tight">Complete Product Documentation v1.0</div>
+        <div class="font-extrabold text-gray-800 text-lg leading-tight">Clinic Growth OS</div>
+      </div>
+    </div>
+  </div>
+  <nav id="navList" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s1">📋 <span class="flex-1">1. Executive Summary</span><span class="read-dot" id="dot-s1"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s2">🎯 <span class="flex-1">2. Vision</span><span class="read-dot" id="dot-s2"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s3">🧩 <span class="flex-1">3. Core Modules (9)</span><span class="read-dot" id="dot-s3"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s4">🤖 <span class="flex-1">4. AI Agent Architecture</span><span class="read-dot" id="dot-s4"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s5">⚙️ <span class="flex-1">5. Technology Stack</span><span class="read-dot" id="dot-s5"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s6">🗄️ <span class="flex-1">6. Database Design</span><span class="read-dot" id="dot-s6"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s7">🔄 <span class="flex-1">7. Marketing Workflow</span><span class="read-dot" id="dot-s7"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s8">🚀 <span class="flex-1">8. Automation Roadmap</span><span class="read-dot" id="dot-s8"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s9">📈 <span class="flex-1">9. Success Metrics</span><span class="read-dot" id="dot-s9"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s10">🔮 <span class="flex-1">10. Future Modules</span><span class="read-dot" id="dot-s10"></span></a>
+    <a class="nav-item flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-gray-600 cursor-pointer" data-sec="s11">💛 <span class="flex-1">Mission Statement</span><span class="read-dot" id="dot-s11"></span></a>
+  </nav>
+  <div class="p-4 border-t border-orange-100">
+    <div class="flex items-center justify-between text-xs text-gray-500 mb-1.5">
+      <span>ความคืบหน้าการอ่าน</span><span id="progressText" class="font-bold text-orange-500">0%</span>
+    </div>
+    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+      <div id="progressBar" class="h-full orange-grad rounded-full transition-all duration-500" style="width:0%"></div>
+    </div>
+    <p class="text-[0.65rem] text-gray-400 mt-3 text-center">AI Clinic Growth OS v1.0 · Dr. Cho + AI Team</p>
+  </div>
+</aside>
+<div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/30 z-40 hidden lg:hidden"></div>
+
+<!-- ===== Main ===== -->
+<main class="lg:ml-[270px] p-4 sm:p-6 lg:p-10 max-w-6xl">
+
+  <!-- ============ S1 Executive Summary ============ -->
+  <section id="s1" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 1</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Executive Summary</h1>
+      <p class="text-gray-500 mt-1">ภาพรวมของระบบ AI Clinic Growth OS</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 mb-6">
+      <p class="text-gray-700 leading-relaxed"><b class="text-orange-600">AI Clinic Growth OS</b> คือระบบบริหารการเติบโตของ<b>คลินิกสูตินรีเวช</b>แบบครบวงจร (All-in-One Growth Operating System) ที่รวมเอางาน Marketing, Sales และ Patient Relationship ทั้งหมดมาไว้ในแพลตฟอร์มเดียว ขับเคลื่อนด้วย <b>AI Agent</b> และ <b>Automation</b> เพื่อให้คลินิกขนาดเล็กที่มีบุคลากรจำกัด สามารถทำการตลาดได้เทียบเท่าองค์กรใหญ่ — โดยไม่ต้องจ้างทีมการตลาดเต็มรูปแบบ</p>
+      <div class="mt-4 orange-grad text-white rounded-xl p-4 text-center font-bold text-lg shadow-lg shadow-orange-200">
+        🎯 เป้าหมาย: "สร้าง AI Marketing Department สำหรับคลินิก"
+      </div>
+    </div>
+
+    <h2 class="font-bold text-gray-800 text-lg mb-3">ความสามารถหลัก 9 ด้าน</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-xl mb-2">🧲</div><h3 class="font-bold text-gray-800">Lead Generation</h3><p class="text-sm text-gray-500 mt-1">สร้างผู้ป่วยใหม่ผ่าน Meta Ads, SEO และ Landing Page ที่ AI ออกแบบให้ตรงกับ Persona ของแต่ละบริการ</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl mb-2">🤝</div><h3 class="font-bold text-gray-800">Patient CRM</h3><p class="text-sm text-gray-500 mt-1">บริหารความสัมพันธ์ผู้ป่วยตั้งแต่ Lead แรก จนถึง Review และ Referral แบบครบ Lifecycle</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-teal-100 flex items-center justify-center text-xl mb-2">✍️</div><h3 class="font-bold text-gray-800">Content Automation</h3><p class="text-sm text-gray-500 mt-1">สร้างคอนเทนต์อัตโนมัติ 30/90/365 วัน ตาม Content Pillar ที่ออกแบบไว้</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-xl mb-2">📊</div><h3 class="font-bold text-gray-800">Ads Analysis</h3><p class="text-sm text-gray-500 mt-1">วิเคราะห์แคมเปญโฆษณาจาก CTR / CPC / CVR แล้วแนะนำ Keep · Kill · Scale · Pivot</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl mb-2">📡</div><h3 class="font-bold text-gray-800">Marketing Tracking</h3><p class="text-sm text-gray-500 mt-1">ติดตาม ROI, Cost per Lead, Cost per Booking แบบ Real-time บน Dashboard เดียว</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center text-xl mb-2">💬</div><h3 class="font-bold text-gray-800">LINE OA Integration</h3><p class="text-sm text-gray-500 mt-1">เชื่อมต่อ LINE Official Account สำหรับ Follow-up, แจ้งเตือนนัด และ Broadcast</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center text-xl mb-2">📥</div><h3 class="font-bold text-gray-800">Facebook Lead Ads</h3><p class="text-sm text-gray-500 mt-1">ดึง Lead จากฟอร์ม Facebook เข้าสู่ CRM อัตโนมัติ ไม่ต้อง export ด้วยมือ</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-xl mb-2">📗</div><h3 class="font-bold text-gray-800">Google Sheets Backend</h3><p class="text-sm text-gray-500 mt-1">ใช้ Google Sheets เป็นฐานข้อมูล — ต้นทุนเป็นศูนย์ แก้ไขง่าย ทีมงานเข้าถึงได้ทุกคน</p></div>
+      <div class="glass rounded-2xl p-5"><div class="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center text-xl mb-2">🤖</div><h3 class="font-bold text-gray-800">AI Agent Connect</h3><p class="text-sm text-gray-500 mt-1">เชื่อมต่อ AI Agent 8 ตัว ทำงานร่วมกันเป็นทีมการตลาดเสมือนจริง</p></div>
+    </div>
+  </section>
+
+  <!-- ============ S2 Vision ============ -->
+  <section id="s2" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 2</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Vision</h1>
+      <p class="text-gray-500 mt-1">วิสัยทัศน์ของผลิตภัณฑ์</p>
+    </div>
+
+    <div class="glass-deep rounded-2xl p-8 text-center mb-6">
+      <p class="text-2xl font-extrabold text-gray-800 leading-relaxed">"เปลี่ยนคลินิกขนาดเล็ก<br>ให้มีทีมการตลาด<span class="text-orange-500">ระดับองค์กร</span>"</p>
+    </div>
+
+    <div class="grid sm:grid-cols-3 gap-4 mb-6">
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-2">🤖</div><h3 class="font-bold text-gray-800">AI Agent</h3>
+        <p class="text-sm text-gray-500 mt-1">AI ทำหน้าที่แทนตำแหน่งงานการตลาดแต่ละบทบาท — ตั้งแต่ CMO, Copywriter ไปจนถึง Data Analyst</p>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-2">⚡</div><h3 class="font-bold text-gray-800">Automation</h3>
+        <p class="text-sm text-gray-500 mt-1">งานซ้ำ ๆ เช่น Follow-up, แจ้งเตือนนัด, ลงคอนเทนต์ ถูกทำอัตโนมัติผ่าน n8n + LINE OA</p>
+      </div>
+      <div class="glass rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-2">📊</div><h3 class="font-bold text-gray-800">Data-Driven Marketing</h3>
+        <p class="text-sm text-gray-500 mt-1">ทุกการตัดสินใจอ้างอิงข้อมูลจริง — CPL, ROAS, Conversion ไม่ใช่ความรู้สึก</p>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-gray-800 mb-3">ทำไมต้องเป็นแบบนี้?</h3>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="bg-red-50 rounded-xl p-4 border border-red-100">
+          <p class="font-bold text-red-600 mb-2">❌ แบบเดิม (จ้างคน)</p>
+          <ul class="text-gray-600 space-y-1.5 list-disc list-inside">
+            <li>ต้องจ้าง Marketing 3-5 คน (เดือนละ 80,000-150,000 บาท)</li>
+            <li>ความรู้กระจัดกระจาย ลาออกแล้วองค์ความรู้หายไป</li>
+            <li>ทำงานได้เฉพาะเวลาทำการ</li>
+            <li>วิเคราะห์ข้อมูลช้า ตัดสินใจจากความรู้สึก</li>
+          </ul>
+        </div>
+        <div class="bg-green-50 rounded-xl p-4 border border-green-100">
+          <p class="font-bold text-green-600 mb-2">✅ แบบใหม่ (AI Clinic Growth OS)</p>
+          <ul class="text-gray-600 space-y-1.5 list-disc list-inside">
+            <li>ต้นทุนหลักคือค่า API + เครื่องมือ (หลักพันบาท/เดือน)</li>
+            <li>องค์ความรู้อยู่ในระบบ ทำซ้ำได้ สเกลได้</li>
+            <li>ทำงาน 24/7 ตอบ Lead ได้ทันที</li>
+            <li>วิเคราะห์ Real-time ตัดสินใจจากตัวเลขจริง</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S3 Core Modules ============ -->
+  <section id="s3" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 3</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Core Modules</h1>
+      <p class="text-gray-500 mt-1">9 โมดูลหลักของระบบ — คลิกเพื่อดูรายละเอียดแต่ละโมดูล</p>
+    </div>
+
+    <div class="space-y-4">
+
+      <!-- Module 1 Dashboard -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center text-xl shrink-0">📊</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 1 · Dashboard</h3><p class="text-sm text-gray-500">ภาพรวมธุรกิจในหน้าจอเดียว</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">หน้าที่: แสดงภาพรวมธุรกิจแบบ Real-time เพื่อให้ผู้บริหารคลินิกเห็นสุขภาพของธุรกิจได้ภายใน 10 วินาที โดยดึงข้อมูลจาก CRM + Ads + รายได้มารวมในที่เดียว</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm"><p class="text-2xl font-extrabold text-gray-800">128</p><p class="text-xs text-gray-500">Leads เดือนนี้</p></div>
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm"><p class="text-2xl font-extrabold text-gray-800">64</p><p class="text-xs text-gray-500">นัดหมาย</p></div>
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm"><p class="text-2xl font-extrabold text-orange-500">50%</p><p class="text-xs text-gray-500">Conversion Rate</p></div>
+            <div class="bg-white rounded-xl p-3 text-center shadow-sm"><p class="text-2xl font-extrabold text-green-600">3.2x</p><p class="text-xs text-gray-500">ROAS</p></div>
+          </div>
+          <h4 class="font-bold text-gray-700 text-sm mb-2">KPI หลักที่ติดตาม</h4>
+          <div class="overflow-x-auto"><table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 border-b border-orange-100"><th class="py-2 pr-3">KPI</th><th class="py-2 pr-3">ความหมาย</th><th class="py-2">สูตรคำนวณ</th></tr></thead>
+            <tbody class="text-gray-600">
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold">CPL</td><td class="py-2 pr-3">Cost per Lead — ต้นทุนต่อผู้สนใจ 1 คน</td><td class="py-2">งบโฆษณา ÷ จำนวน Lead</td></tr>
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold">CPA</td><td class="py-2 pr-3">Cost per Acquisition — ต้นทุนต่อผู้ป่วยที่มารับบริการจริง</td><td class="py-2">งบโฆษณา ÷ จำนวน Booking</td></tr>
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold">ROAS</td><td class="py-2 pr-3">Return on Ad Spend — รายได้ต่องบโฆษณา 1 บาท</td><td class="py-2">รายได้ ÷ งบโฆษณา</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">Revenue</td><td class="py-2 pr-3">รายได้รวมจากผู้ป่วยที่มาจากการตลาด</td><td class="py-2">Σ ค่าบริการของ Lead ที่ Closed</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+      </div>
+
+      <!-- Module 2 Lead CRM -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-xl shrink-0">🤝</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 2 · Lead CRM</h3><p class="text-sm text-gray-500">จัดเก็บและติดตามผู้ป่วยตลอด Journey</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">หัวใจของระบบ — รวบรวม Lead จากทุกช่องทาง (Facebook Lead Ads, LINE OA, Walk-in, โทรศัพท์) เข้าฐานข้อมูลเดียว พร้อมสถานะที่อัปเดตอัตโนมัติ ทำให้ไม่มี Lead หลุดมือ</p>
+          <h4 class="font-bold text-gray-700 text-sm mb-2">ข้อมูลที่จัดเก็บ</h4>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="chip text-xs font-semibold px-3 py-1 rounded-full">ชื่อ-นามสกุล</span>
+            <span class="chip text-xs font-semibold px-3 py-1 rounded-full">เบอร์โทร</span>
+            <span class="chip text-xs font-semibold px-3 py-1 rounded-full">LINE ID</span>
+            <span class="chip text-xs font-semibold px-3 py-1 rounded-full">บริการที่สนใจ (ฝากครรภ์ / Ultrasound 4D / ตรวจภายใน ฯลฯ)</span>
+            <span class="chip text-xs font-semibold px-3 py-1 rounded-full">แหล่งที่มา (FB / LINE / Google / Referral)</span>
+          </div>
+          <h4 class="font-bold text-gray-700 text-sm mb-2">สถานะ Lead (Pipeline)</h4>
+          <div class="flex flex-wrap items-center gap-2 mb-4 text-xs font-bold">
+            <span class="bg-blue-100 text-blue-700 px-3 py-1.5 rounded-full">🆕 New</span><span class="flow-arrow">→</span>
+            <span class="bg-amber-100 text-amber-700 px-3 py-1.5 rounded-full">📞 Contacted</span><span class="flow-arrow">→</span>
+            <span class="bg-purple-100 text-purple-700 px-3 py-1.5 rounded-full">📅 Booked</span><span class="flow-arrow">→</span>
+            <span class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full">✅ Closed</span>
+            <span class="bg-red-100 text-red-600 px-3 py-1.5 rounded-full ml-2">❌ Lost</span>
+          </div>
+          <h4 class="font-bold text-gray-700 text-sm mb-2">Patient Journey Workflow</h4>
+          <div class="flex flex-wrap items-center gap-2 text-sm font-semibold text-gray-700">
+            <span class="bg-white shadow-sm rounded-xl px-3 py-2">Lead</span><span class="flow-arrow">→</span>
+            <span class="bg-white shadow-sm rounded-xl px-3 py-2">Follow-up</span><span class="flow-arrow">→</span>
+            <span class="bg-white shadow-sm rounded-xl px-3 py-2">Appointment</span><span class="flow-arrow">→</span>
+            <span class="bg-white shadow-sm rounded-xl px-3 py-2">Service</span><span class="flow-arrow">→</span>
+            <span class="bg-white shadow-sm rounded-xl px-3 py-2">Review</span><span class="flow-arrow">→</span>
+            <span class="bg-white shadow-sm rounded-xl px-3 py-2">Referral</span>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Module 3 Persona Builder -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-pink-100 flex items-center justify-center text-xl shrink-0">👩</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 3 · Persona Builder</h3><p class="text-sm text-gray-500">AI วิเคราะห์กลุ่มลูกค้าเชิงลึก</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">ใช้ AI วิเคราะห์และสร้าง Persona ของกลุ่มลูกค้าแต่ละบริการ เพื่อให้โฆษณาและคอนเทนต์ "พูดภาษาเดียวกับคนไข้" — Output ครอบคลุม 6 มิติ:</p>
+          <div class="grid sm:grid-cols-3 gap-3 mb-4 text-sm">
+            <div class="bg-white rounded-xl p-3 shadow-sm"><b class="text-orange-600">Demographic</b><p class="text-gray-500 text-xs mt-1">เพศ อายุ อาชีพ รายได้ พื้นที่อยู่อาศัย</p></div>
+            <div class="bg-white rounded-xl p-3 shadow-sm"><b class="text-orange-600">Pain Point</b><p class="text-gray-500 text-xs mt-1">ปัญหา/ความกังวลที่เจออยู่</p></div>
+            <div class="bg-white rounded-xl p-3 shadow-sm"><b class="text-orange-600">Objection</b><p class="text-gray-500 text-xs mt-1">เหตุผลที่ยังลังเลไม่ตัดสินใจ</p></div>
+            <div class="bg-white rounded-xl p-3 shadow-sm"><b class="text-orange-600">Motivation</b><p class="text-gray-500 text-xs mt-1">แรงผลักดันเบื้องลึก</p></div>
+            <div class="bg-white rounded-xl p-3 shadow-sm"><b class="text-orange-600">Search Intent</b><p class="text-gray-500 text-xs mt-1">คำค้นที่ใช้บน Google</p></div>
+            <div class="bg-white rounded-xl p-3 shadow-sm"><b class="text-orange-600">Buying Trigger</b><p class="text-gray-500 text-xs mt-1">จุดที่ทำให้ตัดสินใจซื้อ/จอง</p></div>
+          </div>
+          <div class="bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100 rounded-2xl p-5">
+            <p class="text-xs font-bold text-orange-500 mb-2">📌 ตัวอย่าง Persona #1</p>
+            <h4 class="font-bold text-gray-800">"คุณแม่มือใหม่" — หญิงตั้งครรภ์ครั้งแรก อายุ 28 ปี</h4>
+            <div class="grid sm:grid-cols-2 gap-3 mt-3 text-sm text-gray-600">
+              <div><b>Pain Point:</b> กลัวลูกผิดปกติ ไม่รู้ว่าต้องฝากครรภ์เมื่อไร ตรวจอะไรบ้าง</div>
+              <div><b>Desired Outcome:</b> มั่นใจว่าลูกแข็งแรง มีหมอที่ไว้ใจได้ดูแลตลอดการตั้งครรภ์</div>
+              <div><b>Search Intent:</b> "ฝากครรภ์ครั้งแรก ต้องทำอะไร", "อัลตราซาวด์กี่สัปดาห์"</div>
+              <div><b>Buying Trigger:</b> รีวิวจากคุณแม่คนอื่น + จองคิวง่ายผ่าน LINE</div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Module 4 Ad Blueprint Builder -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center text-xl shrink-0">📢</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 4 · Ad Blueprint Builder</h3><p class="text-sm text-gray-500">สร้างพิมพ์เขียวแคมเปญ Meta Ads</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">สร้างโครงสร้างแคมเปญ Meta Ads ที่สมบูรณ์ — ตั้งแต่ Objective, Audience จนถึงมุมโฆษณา (Ad Angle) พร้อมตัวอย่างข้อความ ทำให้ลงโฆษณาได้ทันทีโดยไม่ต้องคิดเองตั้งแต่ศูนย์</p>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+              <h4 class="font-bold text-gray-700 text-sm mb-2">🎯 Campaign Objective</h4>
+              <ul class="text-sm text-gray-600 space-y-1">
+                <li><b>Leads</b> — เก็บรายชื่อผ่านฟอร์ม (เหมาะกับแพ็กเกจฝากครรภ์)</li>
+                <li><b>Messages</b> — ทักแชต LINE/Messenger (เหมาะกับสอบถามราคา)</li>
+                <li><b>Conversion</b> — จองผ่าน Landing Page (เหมาะกับ Ultrasound 4D)</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+              <h4 class="font-bold text-gray-700 text-sm mb-2">👥 Audience</h4>
+              <ul class="text-sm text-gray-600 space-y-1">
+                <li><b>Interest</b> — สนใจการตั้งครรภ์, แม่และเด็ก, สุขภาพผู้หญิง</li>
+                <li><b>Behavior</b> — ผู้ปกครองลูกเล็ก, เพิ่งหมั้น/แต่งงาน</li>
+                <li><b>Lookalike</b> — คล้ายลูกค้าเดิมที่ Closed แล้ว 1-3%</li>
+              </ul>
+            </div>
+          </div>
+          <h4 class="font-bold text-gray-700 text-sm mb-2">💡 Ad Angles — 6 มุมโฆษณา พร้อมตัวอย่าง</h4>
+          <div class="overflow-x-auto"><table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 border-b border-orange-100"><th class="py-2 pr-3">Angle</th><th class="py-2">ตัวอย่าง Headline</th></tr></thead>
+            <tbody class="text-gray-600">
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold text-red-500">Pain</td><td class="py-2">"ตั้งครรภ์ครั้งแรก ไม่รู้จะเริ่มตรงไหน? เราช่วยคุณวางแผนทุกขั้นตอน"</td></tr>
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold text-purple-500">Fear</td><td class="py-2">"อย่ารอจนสายเกินไป — ตรวจคัดกรองดาวน์ซินโดรมได้ตั้งแต่ 11 สัปดาห์"</td></tr>
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold text-blue-500">Authority</td><td class="py-2">"ดูแลโดยสูตินรีแพทย์เฉพาะทาง ประสบการณ์กว่า 15 ปี"</td></tr>
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold text-teal-500">Convenience</td><td class="py-2">"จองคิวผ่าน LINE ใน 1 นาที ไม่ต้องรอคิวหน้าคลินิก"</td></tr>
+              <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-semibold text-green-600">Safety</td><td class="py-2">"เครื่อง Ultrasound มาตรฐานโรงพยาบาล ปลอดภัยทั้งแม่และลูก"</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold text-orange-500">Transformation</td><td class="py-2">"จากความกังวล สู่ความมั่นใจ — เห็นหน้าลูกชัดทุกมิติด้วย 4D"</td></tr>
+            </tbody>
+          </table></div>
+        </div></div>
+      </div>
+
+      <!-- Module 5 Landing Page Builder -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-teal-100 flex items-center justify-center text-xl shrink-0">🖥️</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 5 · Landing Page Builder</h3><p class="text-sm text-gray-500">สร้างหน้า Landing Page อัตโนมัติ 6 Sections</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">AI สร้าง Landing Page สำหรับแต่ละบริการตามสูตร Conversion ที่พิสูจน์แล้ว — โครงสร้าง 6 ส่วนเรียงตามจิตวิทยาการตัดสินใจของคนไข้:</p>
+          <div class="space-y-2">
+            <div class="flex gap-3 bg-white rounded-xl p-3 shadow-sm items-start"><span class="orange-grad text-white text-xs font-bold rounded-lg w-7 h-7 flex items-center justify-center shrink-0">1</span><div class="text-sm"><b class="text-gray-800">Hero</b> — Headline ที่ตอบ Desired Outcome ทันที เช่น "มั่นใจทุกสัปดาห์ของการตั้งครรภ์ กับแพ็กเกจฝากครรภ์ครบวงจร" + รูป + ปุ่ม CTA</div></div>
+            <div class="flex gap-3 bg-white rounded-xl p-3 shadow-sm items-start"><span class="orange-grad text-white text-xs font-bold rounded-lg w-7 h-7 flex items-center justify-center shrink-0">2</span><div class="text-sm"><b class="text-gray-800">Problem</b> — สะท้อน Pain Point ให้คนไข้รู้สึกว่า "นี่คือเรื่องของฉัน" เช่น ความกังวลเรื่องความผิดปกติของทารก</div></div>
+            <div class="flex gap-3 bg-white rounded-xl p-3 shadow-sm items-start"><span class="orange-grad text-white text-xs font-bold rounded-lg w-7 h-7 flex items-center justify-center shrink-0">3</span><div class="text-sm"><b class="text-gray-800">Solution</b> — บริการของคลินิกที่แก้ปัญหานั้นตรง ๆ พร้อมรายละเอียดแพ็กเกจและราคา</div></div>
+            <div class="flex gap-3 bg-white rounded-xl p-3 shadow-sm items-start"><span class="orange-grad text-white text-xs font-bold rounded-lg w-7 h-7 flex items-center justify-center shrink-0">4</span><div class="text-sm"><b class="text-gray-800">Benefits</b> — ผลลัพธ์ที่คาดหวัง (ไม่ใช่ฟีเจอร์) เช่น "รู้ผลตรวจในวันเดียว" "มีหมอตอบคำถามผ่าน LINE"</div></div>
+            <div class="flex gap-3 bg-white rounded-xl p-3 shadow-sm items-start"><span class="orange-grad text-white text-xs font-bold rounded-lg w-7 h-7 flex items-center justify-center shrink-0">5</span><div class="text-sm"><b class="text-gray-800">FAQ</b> — ตอบ Objection ล่วงหน้า เช่น "ต้องงดน้ำงดอาหารไหม" "ใช้สิทธิประกันได้หรือเปล่า"</div></div>
+            <div class="flex gap-3 bg-white rounded-xl p-3 shadow-sm items-start"><span class="orange-grad text-white text-xs font-bold rounded-lg w-7 h-7 flex items-center justify-center shrink-0">6</span><div class="text-sm"><b class="text-gray-800">CTA</b> — "จองคิวทันที" ผ่าน LINE OA หรือฟอร์ม พร้อมสร้างความเร่งด่วน เช่น โปรเฉพาะเดือนนี้</div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Module 6 SEO Builder -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center text-xl shrink-0">🔍</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 6 · SEO Builder</h3><p class="text-sm text-gray-500">สร้าง SEO Cluster 3 ระดับ Intent</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">สร้างกลุ่มคีย์เวิร์ดและโครงสร้างบทความแบบ Topic Cluster — ครอบคลุมตั้งแต่คนที่เพิ่งเริ่มหาข้อมูล ไปจนถึงคนที่พร้อมจองคิว:</p>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+              <p class="font-bold text-blue-700 text-sm">📘 Informational</p>
+              <p class="text-xs text-gray-500 mt-1 mb-2">หาความรู้ — Top of Funnel</p>
+              <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside">
+                <li>ฝากครรภ์ครั้งแรกต้องทำอะไร</li>
+                <li>อัลตราซาวด์ 4D ตอนกี่สัปดาห์</li>
+                <li>ตรวจดาวน์ซินโดรมมีกี่แบบ</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 border border-amber-100 rounded-xl p-4">
+              <p class="font-bold text-amber-700 text-sm">📙 Commercial</p>
+              <p class="text-xs text-gray-500 mt-1 mb-2">เปรียบเทียบ — Middle of Funnel</p>
+              <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside">
+                <li>คลินิกฝากครรภ์ใกล้ฉัน</li>
+                <li>ฝากครรภ์คลินิก vs โรงพยาบาล</li>
+                <li>แพ็กเกจฝากครรภ์ ราคาเท่าไร</li>
+              </ul>
+            </div>
+            <div class="bg-green-50 border border-green-100 rounded-xl p-4">
+              <p class="font-bold text-green-700 text-sm">📗 Transactional</p>
+              <p class="text-xs text-gray-500 mt-1 mb-2">พร้อมซื้อ — Bottom of Funnel</p>
+              <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside">
+                <li>จองอัลตราซาวด์ 4D</li>
+                <li>จองคิวฝากครรภ์ออนไลน์</li>
+                <li>นัดตรวจ NIPT วันนี้</li>
+              </ul>
+            </div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Module 7 Content Factory -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center text-xl shrink-0">🏭</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 7 · Content Factory</h3><p class="text-sm text-gray-500">โรงงานคอนเทนต์ 5 Pillars × 30/90/365 วัน</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">สร้างปฏิทินคอนเทนต์อัตโนมัติตาม Content Pillar 5 เสาหลัก — สมดุลระหว่างให้ความรู้ สร้างความเชื่อมั่น และปิดการขาย:</p>
+          <div class="grid sm:grid-cols-5 gap-2 mb-4 text-center text-xs">
+            <div class="bg-blue-50 rounded-xl p-3"><div class="text-xl mb-1">📚</div><b class="text-blue-700">Education</b><p class="text-gray-500 mt-1">ความรู้สุขภาพแม่และเด็ก</p></div>
+            <div class="bg-purple-50 rounded-xl p-3"><div class="text-xl mb-1">🛡️</div><b class="text-purple-700">Trust</b><p class="text-gray-500 mt-1">แนะนำแพทย์ เครื่องมือ มาตรฐาน</p></div>
+            <div class="bg-pink-50 rounded-xl p-3"><div class="text-xl mb-1">💕</div><b class="text-pink-700">Story</b><p class="text-gray-500 mt-1">ประสบการณ์จริงของผู้ป่วย</p></div>
+            <div class="bg-teal-50 rounded-xl p-3"><div class="text-xl mb-1">❓</div><b class="text-teal-700">FAQ</b><p class="text-gray-500 mt-1">ตอบคำถามยอดฮิต</p></div>
+            <div class="bg-orange-50 rounded-xl p-3"><div class="text-xl mb-1">🎁</div><b class="text-orange-700">Promotion</b><p class="text-gray-500 mt-1">โปรโมชั่นและแพ็กเกจ</p></div>
+          </div>
+          <div class="bg-white rounded-xl p-4 shadow-sm text-sm text-gray-600">
+            <b class="text-gray-800">Output ที่ได้:</b> ปฏิทินคอนเทนต์ <b>30 วัน</b> (รายเดือน), <b>90 วัน</b> (รายไตรมาส), <b>365 วัน</b> (รายปี) — แต่ละโพสต์มี วันที่ · Pillar · หัวข้อ · Caption พร้อมใช้ — สัดส่วนแนะนำ: Education 40% / Trust 20% / Story 15% / FAQ 15% / Promotion 10%
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Module 8 Review Management -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-yellow-100 flex items-center justify-center text-xl shrink-0">⭐</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 8 · Review Management</h3><p class="text-sm text-gray-500">AI ช่วยตอบรีวิวอย่างมืออาชีพ</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <p class="text-sm text-gray-600 mb-4">รีวิวคือสินทรัพย์การตลาดที่สำคัญที่สุดของคลินิก — โมดูลนี้รวบรวมรีวิวจาก Google Maps / Facebook แล้วให้ AI ร่างคำตอบที่สุภาพ เป็นมืออาชีพ และสอดคล้องกับจรรยาบรรณวิชาชีพ (ไม่เปิดเผยข้อมูลผู้ป่วย):</p>
+          <div class="space-y-3 text-sm">
+            <div class="bg-green-50 border border-green-100 rounded-xl p-4"><b class="text-green-700">⭐⭐⭐⭐⭐ รีวิว 5 ดาว</b><p class="text-gray-600 mt-1">ขอบคุณอย่างจริงใจ + เชิญชวนกลับมาใช้บริการ + ขออนุญาตแชร์เป็น Testimonial</p></div>
+            <div class="bg-amber-50 border border-amber-100 rounded-xl p-4"><b class="text-amber-700">⭐⭐⭐⭐ รีวิว 4 ดาว</b><p class="text-gray-600 mt-1">ขอบคุณ + สอบถามจุดที่ปรับปรุงได้ เพื่อแสดงว่าคลินิกใส่ใจพัฒนา</p></div>
+            <div class="bg-red-50 border border-red-100 rounded-xl p-4"><b class="text-red-600">⭐ รีวิวเชิงลบ</b><p class="text-gray-600 mt-1">ขอโทษอย่างจริงใจ (ไม่แก้ตัว) + เชิญคุยส่วนตัวเพื่อแก้ปัญหา + ไม่เปิดเผยรายละเอียดการรักษาในที่สาธารณะ</p></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- Module 9 Ads Analyzer -->
+      <div class="acc glass rounded-2xl overflow-hidden">
+        <button class="acc-head w-full flex items-center gap-4 p-5 text-left" onclick="toggleAcc(this)">
+          <div class="w-11 h-11 rounded-xl bg-red-100 flex items-center justify-center text-xl shrink-0">🔬</div>
+          <div class="flex-1"><h3 class="font-bold text-gray-800">Module 9 · Ads Analyzer</h3><p class="text-sm text-gray-500">AI วิเคราะห์ผลโฆษณา → Keep / Kill / Scale / Pivot</p></div>
+          <span class="acc-arrow text-orange-400">▼</span>
+        </button>
+        <div class="acc-body"><div class="px-5 pb-5 pt-1">
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+              <h4 class="font-bold text-gray-700 text-sm mb-2">📥 Input — ตัวเลขจากแคมเปญ</h4>
+              <ul class="text-sm text-gray-600 space-y-1">
+                <li><b>CTR</b> — Click-Through Rate (เกณฑ์ดี &gt; 1.5%)</li>
+                <li><b>CPC</b> — Cost per Click (เกณฑ์ดี &lt; 10 บาท)</li>
+                <li><b>CPM</b> — Cost per 1,000 Impressions</li>
+                <li><b>CVR</b> — Conversion Rate (เกณฑ์ดี &gt; 5%)</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+              <h4 class="font-bold text-gray-700 text-sm mb-2">📤 Output — AI วิเคราะห์ 4 องค์ประกอบ</h4>
+              <ul class="text-sm text-gray-600 space-y-1">
+                <li><b>Creative</b> — ภาพ/วิดีโอ/ข้อความน่าคลิกแค่ไหน (ดูจาก CTR)</li>
+                <li><b>Audience</b> — ยิงตรงกลุ่มหรือไม่ (ดูจาก CPM + CTR)</li>
+                <li><b>Offer</b> — ข้อเสนอจูงใจพอไหม (ดูจาก CVR)</li>
+                <li><b>Landing Page</b> — หน้าเว็บปิดการขายได้ไหม (ดูจาก CVR)</li>
+              </ul>
+            </div>
+          </div>
+          <h4 class="font-bold text-gray-700 text-sm mb-2">🧭 Recommendation Matrix</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-sm">
+            <div class="bg-green-50 border border-green-100 rounded-xl p-3"><b class="text-green-700">✅ Keep</b><p class="text-xs text-gray-500 mt-1">ผลดีปานกลาง — คงงบเดิม เฝ้าดูต่อ</p></div>
+            <div class="bg-red-50 border border-red-100 rounded-xl p-3"><b class="text-red-600">🛑 Kill</b><p class="text-xs text-gray-500 mt-1">CTR ต่ำ CPL แพง — ปิดทันที หยุดเผางบ</p></div>
+            <div class="bg-blue-50 border border-blue-100 rounded-xl p-3"><b class="text-blue-700">📈 Scale</b><p class="text-xs text-gray-500 mt-1">ROAS สูง — เพิ่มงบ 20-30% ทุก 3 วัน</p></div>
+            <div class="bg-amber-50 border border-amber-100 rounded-xl p-3"><b class="text-amber-700">🔄 Pivot</b><p class="text-xs text-gray-500 mt-1">CTR ดีแต่ CVR ต่ำ — เปลี่ยน Offer/Landing Page</p></div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ S4 AI Agent Architecture ============ -->
+  <section id="s4" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 4</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">AI Agent Architecture</h1>
+      <p class="text-gray-500 mt-1">ทีมการตลาดเสมือน 8 Agents ทำงานร่วมกันแบบลำดับชั้น</p>
+    </div>
+
+    <div class="glass-deep rounded-2xl p-6 mb-6 text-center">
+      <div class="inline-block orange-grad text-white rounded-2xl px-8 py-4 shadow-lg shadow-orange-200">
+        <div class="text-2xl">🧠</div>
+        <b class="text-lg">AI CMO</b>
+        <p class="text-xs opacity-90">ผู้บริหารการตลาด — กำหนดกลยุทธ์ จัดสรรงบ ดูภาพรวมทั้งหมด สั่งงาน Agent ลูกทีม</p>
+      </div>
+      <div class="text-orange-300 text-2xl my-2">▼</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">🔎</div><b class="text-gray-800">Research Agent</b><p class="text-xs text-gray-500 mt-1">วิเคราะห์ตลาด คู่แข่ง และโอกาสใหม่ — เช่น บริการไหนในพื้นที่ยังไม่มีใครทำโฆษณา</p></div>
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">👩</div><b class="text-gray-800">Persona Agent</b><p class="text-xs text-gray-500 mt-1">สร้างและอัปเดต Persona จากข้อมูลลูกค้าจริงใน CRM</p></div>
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">✍️</div><b class="text-gray-800">Content Agent</b><p class="text-xs text-gray-500 mt-1">สร้างคอนเทนต์ตามปฏิทิน — โพสต์ บทความ Caption ภาพประกอบ</p></div>
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">📢</div><b class="text-gray-800">Ads Agent</b><p class="text-xs text-gray-500 mt-1">สร้างแคมเปญโฆษณา เขียน Ad Copy หลาย Angle ให้เลือกทดสอบ</p></div>
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">🔍</div><b class="text-gray-800">SEO Agent</b><p class="text-xs text-gray-500 mt-1">สร้าง SEO Cluster และร่างบทความตาม Search Intent</p></div>
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">⭐</div><b class="text-gray-800">Review Agent</b><p class="text-xs text-gray-500 mt-1">ร่างคำตอบรีวิวทุกระดับดาว อย่างสุภาพและเป็นมืออาชีพ</p></div>
+        <div class="glass rounded-xl p-4"><div class="text-xl mb-1">📊</div><b class="text-gray-800">Analytics Agent</b><p class="text-xs text-gray-500 mt-1">วิเคราะห์ผลลัพธ์ทุกแคมเปญ สรุปรายงานประจำสัปดาห์ให้ AI CMO</p></div>
+        <div class="glass rounded-xl p-4 border-2 border-dashed border-orange-200"><div class="text-xl mb-1">➕</div><b class="text-gray-400">Future Agents</b><p class="text-xs text-gray-400 mt-1">AI Receptionist, AI Call Center (Phase ถัดไป)</p></div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-gray-800 mb-3">หลักการทำงานร่วมกัน</h3>
+      <ol class="text-sm text-gray-600 space-y-2 list-decimal list-inside">
+        <li><b>AI CMO</b> รับเป้าหมายธุรกิจจากเจ้าของคลินิก (เช่น "เพิ่ม Booking Ultrasound 4D 30% ใน Q3")</li>
+        <li><b>Research + Persona Agent</b> วิเคราะห์ตลาดและกลุ่มเป้าหมาย ส่ง Insight กลับ</li>
+        <li><b>Content / Ads / SEO Agent</b> ผลิตชิ้นงานตามกลยุทธ์ที่ AI CMO กำหนด</li>
+        <li><b>Analytics Agent</b> วัดผล รายงานกลับ — AI CMO ปรับกลยุทธ์เป็นรอบ (Feedback Loop)</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ S5 Technology Stack ============ -->
+  <section id="s5" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 5</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Technology Stack</h1>
+      <p class="text-gray-500 mt-1">เทคโนโลยีที่เลือกเน้น "ต้นทุนต่ำ เริ่มได้เร็ว ดูแลง่าย"</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">FRONTEND</p><p class="font-bold text-gray-800">HTML5 + TailwindCSS + JavaScript</p><p class="text-xs text-gray-500 mt-2">Single-file HTML deploy ง่าย โหลดเร็ว ไม่ต้อง build — ใช้ glassmorphism UI ตามมาตรฐานแบรนด์</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">BACKEND</p><p class="font-bold text-gray-800">Google Apps Script</p><p class="text-xs text-gray-500 mt-2">ฟรี 100% รัน Web App + Trigger ตามเวลา + เชื่อม Google Workspace ได้ native</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">DATABASE</p><p class="font-bold text-gray-800">Google Sheets</p><p class="text-xs text-gray-500 mt-2">ทีมงานแก้ข้อมูลได้เองโดยไม่ต้องรู้ SQL เหมาะกับข้อมูลระดับหมื่นแถว</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">AI</p><p class="font-bold text-gray-800">OpenAI API</p><p class="text-xs text-gray-500 mt-2">ขับเคลื่อน AI Agent ทุกตัว — เรียกผ่าน UrlFetchApp จาก GAS ได้โดยตรง</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">AUTOMATION</p><p class="font-bold text-gray-800">n8n</p><p class="text-xs text-gray-500 mt-2">Workflow Automation เชื่อม Facebook Lead Ads → Sheets → LINE แบบ no-code</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">COMMUNICATION</p><p class="font-bold text-gray-800">LINE OA (Messaging API)</p><p class="text-xs text-gray-500 mt-2">ช่องทางหลักของคนไข้ไทย — Push Message, Rich Menu, Flex Message แจ้งเตือนนัด</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">ADS</p><p class="font-bold text-gray-800">Meta Ads</p><p class="text-xs text-gray-500 mt-2">แพลตฟอร์มโฆษณาหลัก — Facebook + Instagram ครอบคลุมกลุ่มเป้าหมายคุณแม่</p></div>
+      <div class="glass rounded-2xl p-5"><p class="text-xs font-bold text-orange-500 mb-2">ANALYTICS</p><p class="font-bold text-gray-800">Google Analytics</p><p class="text-xs text-gray-500 mt-2">วัด Traffic และ Conversion บน Landing Page เชื่อมข้อมูลกลับเข้า Dashboard</p></div>
+    </div>
+
+    <div class="glass rounded-2xl p-6">
+      <h3 class="font-bold text-gray-800 mb-3">สถาปัตยกรรมการเชื่อมต่อ (Data Flow)</h3>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-700">
+        <span class="bg-blue-100 text-blue-700 rounded-xl px-3 py-2">Meta Ads / Lead Form</span><span class="flow-arrow">→</span>
+        <span class="bg-purple-100 text-purple-700 rounded-xl px-3 py-2">n8n Webhook</span><span class="flow-arrow">→</span>
+        <span class="bg-green-100 text-green-700 rounded-xl px-3 py-2">Google Sheets (CRM)</span><span class="flow-arrow">→</span>
+        <span class="bg-amber-100 text-amber-700 rounded-xl px-3 py-2">GAS Trigger</span><span class="flow-arrow">→</span>
+        <span class="bg-teal-100 text-teal-700 rounded-xl px-3 py-2">LINE OA Follow-up</span><span class="flow-arrow">→</span>
+        <span class="orange-grad text-white rounded-xl px-3 py-2">Dashboard</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S6 Database Design ============ -->
+  <section id="s6" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 6</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Database Design</h1>
+      <p class="text-gray-500 mt-1">โครงสร้างข้อมูล 3 ตารางหลักบน Google Sheets (1 Sheet = 1 Table)</p>
+    </div>
+
+    <div class="space-y-6">
+      <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold text-gray-800 mb-1">📋 Sheet: Leads</h3>
+        <p class="text-xs text-gray-500 mb-3">เก็บข้อมูลผู้สนใจทุกราย — 1 แถว = 1 Lead</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm">
+          <thead><tr class="text-left text-gray-500 border-b border-orange-100"><th class="py-2 pr-3">Field</th><th class="py-2 pr-3">Type</th><th class="py-2">คำอธิบาย / ตัวอย่าง</th></tr></thead>
+          <tbody class="text-gray-600">
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">id</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">UUID</span></td><td class="py-2">รหัสอ้างอิง สร้างด้วย Utilities.getUuid()</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">name</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">"คุณสมหญิง ใจดี"</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">phone</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">"0812345678" (เก็บเป็น Text กัน 0 หาย)</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">lineId</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">LINE userId สำหรับ Push Message</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">service</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">"ฝากครรภ์" / "Ultrasound 4D" / "NIPT"</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">source</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">"Facebook" / "LINE" / "Google" / "Referral"</td></tr>
+            <tr><td class="py-2 pr-3 font-mono font-semibold">status</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">New / Contacted / Booked / Closed / Lost</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold text-gray-800 mb-1">📢 Sheet: Campaigns</h3>
+        <p class="text-xs text-gray-500 mb-3">เก็บผลแคมเปญโฆษณา — 1 แถว = 1 แคมเปญ</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm">
+          <thead><tr class="text-left text-gray-500 border-b border-orange-100"><th class="py-2 pr-3">Field</th><th class="py-2 pr-3">Type</th><th class="py-2">คำอธิบาย / ตัวอย่าง</th></tr></thead>
+          <tbody class="text-gray-600">
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">id</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">UUID</span></td><td class="py-2">รหัสแคมเปญ</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">service</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">บริการที่โฆษณา</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">budget</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Number</span></td><td class="py-2">งบประมาณ (บาท) เช่น 5000</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">objective</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">Leads / Messages / Conversion</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">ctr</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Number</span></td><td class="py-2">เช่น 1.8 (%)</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">cpc</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Number</span></td><td class="py-2">เช่น 7.50 (บาท/คลิก)</td></tr>
+            <tr><td class="py-2 pr-3 font-mono font-semibold">cvr</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Number</span></td><td class="py-2">เช่น 6.2 (%)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="glass rounded-2xl p-6">
+        <h3 class="font-bold text-gray-800 mb-1">🗓️ Sheet: Content Calendar</h3>
+        <p class="text-xs text-gray-500 mb-3">ปฏิทินคอนเทนต์ — 1 แถว = 1 โพสต์</p>
+        <div class="overflow-x-auto"><table class="w-full text-sm">
+          <thead><tr class="text-left text-gray-500 border-b border-orange-100"><th class="py-2 pr-3">Field</th><th class="py-2 pr-3">Type</th><th class="py-2">คำอธิบาย / ตัวอย่าง</th></tr></thead>
+          <tbody class="text-gray-600">
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">date</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Date</span></td><td class="py-2">วันที่โพสต์ (แสดงผลเป็น พ.ศ. ใน UI)</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">pillar</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">Education / Trust / Story / FAQ / Promotion</td></tr>
+            <tr class="border-b border-orange-50"><td class="py-2 pr-3 font-mono font-semibold">topic</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">"5 สัญญาณเตือนที่คุณแม่ตั้งครรภ์ต้องรีบพบแพทย์"</td></tr>
+            <tr><td class="py-2 pr-3 font-mono font-semibold">caption</td><td class="py-2 pr-3"><span class="chip text-xs px-2 py-0.5 rounded-full">Text</span></td><td class="py-2">ข้อความโพสต์เต็ม (AI generate)</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S7 Marketing Workflow ============ -->
+  <section id="s7" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 7</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Marketing Workflow</h1>
+      <p class="text-gray-500 mt-1">เส้นทางผู้ป่วยตั้งแต่เห็นโฆษณา จนกลับมาใช้บริการซ้ำ — Growth Loop</p>
+    </div>
+
+    <div class="glass rounded-2xl p-6 space-y-3">
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">1</div><div><b class="text-gray-800">Facebook Ads</b><p class="text-sm text-gray-500">ผู้ป่วยเป้าหมายเห็นโฆษณาที่ตรงกับ Persona และ Pain Point ของตัวเอง</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">2</div><div><b class="text-gray-800">Landing Page</b><p class="text-sm text-gray-500">คลิกเข้าหน้าบริการ — อ่าน Problem → Solution → Benefits → FAQ แล้วกด CTA</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">3</div><div><b class="text-gray-800">LINE OA</b><p class="text-sm text-gray-500">เพิ่มเพื่อน LINE คลินิก — ระบบเก็บ userId อัตโนมัติ พร้อมส่งข้อความต้อนรับ</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">4</div><div><b class="text-gray-800">CRM</b><p class="text-sm text-gray-500">Lead เข้าระบบสถานะ New — ทีมงาน/บอท Follow-up ภายใน 5 นาที (Speed-to-Lead)</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">5</div><div><b class="text-gray-800">Appointment</b><p class="text-sm text-gray-500">จองนัดสำเร็จ — ระบบส่ง LINE ยืนยัน + แจ้งเตือนล่วงหน้า 1 วัน ลดอัตรา No-show</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">6</div><div><b class="text-gray-800">Treatment</b><p class="text-sm text-gray-500">รับบริการที่คลินิก — ประสบการณ์จริงคือการตลาดที่ดีที่สุด</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">7</div><div><b class="text-gray-800">Review</b><p class="text-sm text-gray-500">หลังบริการ 1 วัน ระบบส่งลิงก์ขอรีวิว Google Maps ผ่าน LINE อัตโนมัติ</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="orange-grad text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">8</div><div><b class="text-gray-800">Referral</b><p class="text-sm text-gray-500">ผู้ป่วยพอใจแนะนำเพื่อน/ครอบครัว — อาจมีสิทธิพิเศษสำหรับผู้แนะนำ</p></div></div>
+      <div class="text-orange-300 text-xl ml-3">↓</div>
+      <div class="flex gap-4 items-start"><div class="bg-green-500 text-white font-bold rounded-xl w-9 h-9 flex items-center justify-center shrink-0">🔁</div><div><b class="text-gray-800">Repeat Service</b><p class="text-sm text-gray-500">กลับมาใช้บริการต่อเนื่อง เช่น ฝากครรภ์ → คลอด → ตรวจหลังคลอด → วางแผนครอบครัว — วนกลับเป็น Growth Loop</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ S8 Roadmap ============ -->
+  <section id="s8" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 8</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Automation Roadmap</h1>
+      <p class="text-gray-500 mt-1">แผนพัฒนา 4 เฟส — จาก MVP สู่ Predictive Analytics</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="glass rounded-2xl p-6 border-t-4 border-orange-400">
+        <div class="flex items-center justify-between mb-2"><span class="chip text-xs font-bold px-3 py-1 rounded-full">PHASE 1</span><span class="text-xs text-green-600 font-bold">MVP</span></div>
+        <h3 class="font-bold text-gray-800 text-lg">รากฐานระบบ</h3>
+        <ul class="text-sm text-gray-600 mt-2 space-y-1.5 list-disc list-inside">
+          <li><b>CRM</b> — บันทึก Lead + Pipeline บน Sheets</li>
+          <li><b>AI Builder</b> — Persona / Ad Blueprint / Landing Page Builder</li>
+          <li><b>Dashboard</b> — KPI พื้นฐาน CPL, Conversion, Revenue</li>
+        </ul>
+        <p class="text-xs text-gray-400 mt-3">🎯 เป้าหมาย: ใช้งานจริงได้ภายในเดือนแรก ด้วยต้นทุนเกือบศูนย์</p>
+      </div>
+      <div class="glass rounded-2xl p-6 border-t-4 border-amber-400">
+        <div class="flex items-center justify-between mb-2"><span class="chip text-xs font-bold px-3 py-1 rounded-full">PHASE 2</span><span class="text-xs text-amber-600 font-bold">AUTOMATION</span></div>
+        <h3 class="font-bold text-gray-800 text-lg">ลดงานมือ</h3>
+        <ul class="text-sm text-gray-600 mt-2 space-y-1.5 list-disc list-inside">
+          <li><b>LINE OA</b> — ข้อความต้อนรับ, แจ้งเตือนนัด, Rich Menu</li>
+          <li><b>n8n</b> — เชื่อม Facebook Lead → Sheets → LINE อัตโนมัติ</li>
+          <li><b>Follow-up</b> — ลำดับข้อความติดตาม Lead อัตโนมัติ (Day 0/1/3/7)</li>
+        </ul>
+        <p class="text-xs text-gray-400 mt-3">🎯 เป้าหมาย: ตอบ Lead ทุกรายภายใน 5 นาที โดยไม่ใช้คน</p>
+      </div>
+      <div class="glass rounded-2xl p-6 border-t-4 border-purple-400">
+        <div class="flex items-center justify-between mb-2"><span class="chip text-xs font-bold px-3 py-1 rounded-full">PHASE 3</span><span class="text-xs text-purple-600 font-bold">AI AGENTS</span></div>
+        <h3 class="font-bold text-gray-800 text-lg">ทีมการตลาด AI</h3>
+        <ul class="text-sm text-gray-600 mt-2 space-y-1.5 list-disc list-inside">
+          <li><b>Research Agent</b> — วิเคราะห์ตลาดและคู่แข่งรายเดือน</li>
+          <li><b>Content Agent</b> — ผลิตคอนเทนต์ตามปฏิทินอัตโนมัติ</li>
+          <li><b>Ads Agent</b> — สร้าง + วิเคราะห์แคมเปญต่อเนื่อง</li>
+        </ul>
+        <p class="text-xs text-gray-400 mt-3">🎯 เป้าหมาย: ระบบผลิตงานการตลาดได้เองภายใต้การอนุมัติของมนุษย์</p>
+      </div>
+      <div class="glass rounded-2xl p-6 border-t-4 border-blue-400">
+        <div class="flex items-center justify-between mb-2"><span class="chip text-xs font-bold px-3 py-1 rounded-full">PHASE 4</span><span class="text-xs text-blue-600 font-bold">PREDICTIVE</span></div>
+        <h3 class="font-bold text-gray-800 text-lg">วิเคราะห์เชิงทำนาย</h3>
+        <ul class="text-sm text-gray-600 mt-2 space-y-1.5 list-disc list-inside">
+          <li><b>Revenue Forecast</b> — พยากรณ์รายได้ล่วงหน้า 3 เดือน</li>
+          <li><b>Demand Forecast</b> — คาดการณ์ความต้องการแต่ละบริการตามฤดูกาล</li>
+          <li><b>Patient Segmentation</b> — แบ่งกลุ่มผู้ป่วยเพื่อทำการตลาดเฉพาะบุคคล</li>
+        </ul>
+        <p class="text-xs text-gray-400 mt-3">🎯 เป้าหมาย: ตัดสินใจล่วงหน้าได้ก่อนปัญหาเกิด</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ S9 Success Metrics ============ -->
+  <section id="s9" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 9</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Success Metrics</h1>
+      <p class="text-gray-500 mt-1">ตัวชี้วัดความสำเร็จ 4 มุมมอง — Marketing, Sales, Clinic, Patient Experience</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="glass rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-xl mb-3">📣</div>
+        <h3 class="font-bold text-gray-800 mb-2">Marketing</h3>
+        <ul class="text-sm text-gray-600 space-y-2">
+          <li><b>CPL</b> — Cost per Lead <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: &lt; 150 บาท/Lead</span></li>
+          <li><b>CPC</b> — Cost per Click <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: &lt; 10 บาท</span></li>
+          <li><b>CTR</b> — Click-Through Rate <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: &gt; 1.5%</span></li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-xl mb-3">💼</div>
+        <h3 class="font-bold text-gray-800 mb-2">Sales</h3>
+        <ul class="text-sm text-gray-600 space-y-2">
+          <li><b>Booking Rate</b> — % Lead ที่จองนัดสำเร็จ <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: &gt; 40%</span></li>
+          <li><b>Conversion Rate</b> — % นัดที่มารับบริการจริง <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: &gt; 80%</span></li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center text-xl mb-3">🏥</div>
+        <h3 class="font-bold text-gray-800 mb-2">Clinic</h3>
+        <ul class="text-sm text-gray-600 space-y-2">
+          <li><b>Revenue</b> — รายได้รวมจากช่องทางการตลาด</li>
+          <li><b>Repeat Rate</b> — % ผู้ป่วยที่กลับมาใช้บริการซ้ำ</li>
+          <li><b>Referral Rate</b> — % ผู้ป่วยใหม่ที่มาจากการแนะนำ</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center text-xl mb-3">💖</div>
+        <h3 class="font-bold text-gray-800 mb-2">Patient Experience</h3>
+        <ul class="text-sm text-gray-600 space-y-2">
+          <li><b>Review Score</b> — คะแนนรีวิวเฉลี่ย Google Maps <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: ≥ 4.7 ดาว</span></li>
+          <li><b>NPS</b> — Net Promoter Score ความตั้งใจแนะนำต่อ <span class="text-xs text-gray-400">· เป้าหมายอ้างอิง: &gt; 50</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-xs text-gray-400 mt-4">* ตัวเลขเป้าหมายเป็นค่าอ้างอิงเริ่มต้น ควรปรับตามบริบทพื้นที่และประเภทบริการของแต่ละคลินิก</p>
+  </section>
+
+  <!-- ============ S10 Future Modules ============ -->
+  <section id="s10" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">SECTION 10</span>
+      <h1 class="text-3xl font-extrabold text-gray-800 mt-3">Future Modules</h1>
+      <p class="text-gray-500 mt-1">โมดูลที่วางแผนพัฒนาต่อ — ขยายจาก Marketing OS สู่ Clinic OS เต็มรูปแบบ</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">📅 Appointment Scheduler</h3><p class="text-sm text-gray-500 mt-1">ตารางนัดหมายแพทย์รายวัน เชื่อมกับ CRM และแจ้งเตือนผ่าน LINE</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">🌐 Online Booking</h3><p class="text-sm text-gray-500 mt-1">ผู้ป่วยจองคิวเองผ่านเว็บ/LIFF เลือกแพทย์ เลือกเวลา ได้ทันที 24 ชม.</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">📹 Telemedicine</h3><p class="text-sm text-gray-500 mt-1">ปรึกษาแพทย์ทางไกล สำหรับติดตามอาการและให้คำปรึกษาเบื้องต้น</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">☎️ AI Call Center</h3><p class="text-sm text-gray-500 mt-1">AI รับสาย ตอบคำถามพื้นฐาน และโอนสายเรื่องสำคัญให้เจ้าหน้าที่</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">💁 AI Receptionist</h3><p class="text-sm text-gray-500 mt-1">แชตบอตต้อนรับใน LINE OA ตอบคำถาม จองคิว เช็กสถานะนัดได้เอง</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">🛤️ Patient Journey Automation</h3><p class="text-sm text-gray-500 mt-1">ส่งเนื้อหาตามช่วงอายุครรภ์อัตโนมัติ เช่น สัปดาห์ที่ 12 แจ้งเรื่องตรวจคัดกรอง</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">🎫 Membership Program</h3><p class="text-sm text-gray-500 mt-1">ระบบสมาชิกพร้อมสิทธิพิเศษ เก็บประวัติการใช้บริการ</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">🏆 Loyalty System</h3><p class="text-sm text-gray-500 mt-1">สะสมแต้มแลกส่วนลด กระตุ้นการกลับมาใช้บริการซ้ำ</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">🤝 Referral Program</h3><p class="text-sm text-gray-500 mt-1">ระบบแนะนำเพื่อนแบบมีรหัสอ้างอิง ติดตามผลและให้รางวัลอัตโนมัติ</p></div>
+      <div class="glass rounded-2xl p-5"><h3 class="font-bold text-gray-800">📊 Executive Dashboard</h3><p class="text-sm text-gray-500 mt-1">แดชบอร์ดผู้บริหารรวมทุกมิติ — การเงิน การตลาด คุณภาพบริการ</p></div>
+    </div>
+  </section>
+
+  <!-- ============ S11 Mission ============ -->
+  <section id="s11" class="section-page">
+    <div class="mb-6">
+      <span class="chip text-xs font-bold px-3 py-1 rounded-full">MISSION STATEMENT</span>
+    </div>
+    <div class="glass-deep rounded-3xl p-10 text-center">
+      <div class="text-5xl mb-4">💛</div>
+      <p class="text-xl sm:text-2xl font-extrabold text-gray-800 leading-relaxed max-w-2xl mx-auto">
+        "สร้างระบบ AI ที่ช่วยให้คลินิกสูตินรีเวชขนาดเล็ก<br>
+        สามารถเติบโตได้เหมือนมี<span class="text-orange-500">ทีมการตลาดระดับองค์กร</span><br>
+        โดยใช้ข้อมูล Automation และ AI Agent เป็นหัวใจหลัก"
+      </p>
+      <p class="text-sm text-gray-400 mt-6">— AI Clinic Growth OS · Dr. Cho + AI Team · Version 1.0</p>
+    </div>
+  </section>
+
+  <!-- Prev / Next -->
+  <div class="flex justify-between mt-8 mb-4">
+    <button id="btnPrev" onclick="navStep(-1)" class="glass rounded-xl px-5 py-2.5 text-sm font-semibold text-gray-600 hover:text-orange-500 transition">← ก่อนหน้า</button>
+    <button id="btnNext" onclick="navStep(1)" class="orange-grad text-white rounded-xl px-5 py-2.5 text-sm font-bold shadow-lg shadow-orange-200 hover:shadow-xl transition">ถัดไป →</button>
+  </div>
+  <footer class="text-center text-xs text-gray-400 pb-6">© AI Clinic Growth OS — Built with 🧡 · Deploy on GitHub Pages</footer>
+</main>
+
+<script>
+const SECTIONS = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+const LS_KEY = 'clinicOS_read';
+let current = 's1';
+let readSet = new Set(JSON.parse(localStorage.getItem(LS_KEY) || '[]'));
+
+function showSection(id){
+  current = id;
+  document.querySelectorAll('.section-page').forEach(s => s.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.sec === id));
+  readSet.add(id);
+  localStorage.setItem(LS_KEY, JSON.stringify([...readSet]));
+  updateProgress();
+  const idx = SECTIONS.indexOf(id);
+  document.getElementById('btnPrev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  document.getElementById('btnNext').style.visibility = idx === SECTIONS.length-1 ? 'hidden' : 'visible';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (window.innerWidth < 1024) closeSidebar();
+}
+function navStep(d){
+  const idx = SECTIONS.indexOf(current) + d;
+  if (idx >= 0 && idx < SECTIONS.length) showSection(SECTIONS[idx]);
+}
+function updateProgress(){
+  const pct = Math.round(readSet.size / SECTIONS.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+  SECTIONS.forEach(s => document.getElementById('dot-'+s).classList.toggle('done', readSet.has(s)));
+}
+function toggleAcc(btn){ btn.closest('.acc').classList.toggle('open'); }
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.add('-translate-x-full');
+  document.getElementById('overlay').classList.add('hidden');
+}
+document.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => showSection(n.dataset.sec)));
+showSection('s1');
+updateProgress();
+</script>
+</body>
+</html>
